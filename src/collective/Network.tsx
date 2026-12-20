@@ -47,7 +47,7 @@ function useIsMobile() {
   return m
 }
 
-export function Network({ mode = 'member' }: { mode?: 'member' | 'council' }) {
+export function Network({ mode = 'member', embedded = false }: { mode?: 'member' | 'council'; embedded?: boolean }) {
   const { relationships, settings, respondRelationship } = useStore()
   const isMobile = useIsMobile()
   const [view, setView] = useState<'graph' | 'list'>('graph')
@@ -183,6 +183,7 @@ export function Network({ mode = 'member' }: { mode?: 'member' | 'council' }) {
 
   return (
     <div>
+      {!embedded && (
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
           <p className="text-[11px] uppercase tracking-[0.2em] text-clay">Network</p>
@@ -200,6 +201,7 @@ export function Network({ mode = 'member' }: { mode?: 'member' | 'council' }) {
           ))}
         </div>
       </div>
+      )}
 
       {/* desktop filters */}
       <div className="hidden md:flex mt-6 flex-wrap gap-2 items-center">{filterSelects}</div>

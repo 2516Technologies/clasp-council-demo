@@ -9,13 +9,14 @@ import { MessagesPage } from './Messages'
 import { Ask } from './Ask'
 import { GroupOrders } from './GroupOrders'
 import { Collabs } from './Collabs'
+import { DirectoryHub } from './DirectoryHub'
 import { Events } from './Events'
 import { MySubmissions } from './MySubmissions'
 import { Benchmarks } from './Benchmarks'
 import { Privacy } from './Privacy'
 
 const NAV: { id: CollectiveTab; label: string; icon: typeof Users }[] = [
-  { id: 'directory', label: 'Member directory', icon: Users },
+  { id: 'directory', label: 'Directory', icon: Users },
   { id: 'events', label: 'Events', icon: CalendarDays },
   { id: 'ask', label: 'Ask the Community', icon: MessageSquareText },
   { id: 'orders', label: 'Group orders', icon: Package },
@@ -23,7 +24,6 @@ const NAV: { id: CollectiveTab; label: string; icon: typeof Users }[] = [
   { id: 'messages', label: 'Messages', icon: Mail },
   { id: 'submissions', label: 'Submit to the Council', icon: ListChecks },
   { id: 'benchmarks', label: 'Benchmarks', icon: BarChart2 },
-  { id: 'network', label: 'Network', icon: NetworkGlyph },
   { id: 'privacy', label: 'Privacy', icon: Shield },
 ]
 
@@ -54,7 +54,7 @@ export function Collective({ exposeNav, page, setPage, embedded = false }: { exp
               <button
                 key={n.id}
                 onClick={() => go(n.id)}
-                className={`flex items-center gap-3 px-4 py-2.5 text-left text-sm transition-colors duration-150 focus-ring border-l-2 -ml-px ${activeTab === n.id ? 'border-clay text-ink font-medium' : 'border-transparent text-grey2 hover:text-ink'}`}
+                className={`flex items-center gap-3 px-4 py-2.5 text-left text-sm transition-colors duration-150 focus-ring border-l-2 -ml-px ${(activeTab === n.id || (n.id === 'directory' && activeTab === 'network')) ? 'border-clay text-ink font-medium' : 'border-transparent text-grey2 hover:text-ink'}`}
               >
                 <n.icon size={16} strokeWidth={1.5} />
                 {n.label}
@@ -68,7 +68,7 @@ export function Collective({ exposeNav, page, setPage, embedded = false }: { exp
         </aside>}
 
         <main className="flex-1 min-w-0 px-4 sm:px-10 py-6 sm:py-10 pb-16 sm:pb-10">
-          {activeTab === 'directory' && <Directory />}
+          {activeTab === 'directory' && <DirectoryHub key="d" />}
           {activeTab === 'events' && <Events />}
           {activeTab === 'ask' && <Ask />}
           {activeTab === 'orders' && <GroupOrders />}
@@ -76,7 +76,7 @@ export function Collective({ exposeNav, page, setPage, embedded = false }: { exp
           {activeTab === 'messages' && <MessagesPage />}
           {activeTab === 'submissions' && <MySubmissions />}
           {activeTab === 'benchmarks' && <Benchmarks onGoPrivacy={() => go('privacy')} />}
-          {activeTab === 'network' && <Network />}
+          {activeTab === 'network' && <DirectoryHub key="n" initial="network" />}
           {activeTab === 'privacy' && <Privacy />}
         </main>
       </div>

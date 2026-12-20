@@ -3,8 +3,7 @@ import { BarChart3, CalendarDays, Check, ChevronRight, ClipboardList, Clock, Cop
 import { BackButton } from '@/council/parts'
 import { useStore, type CouncilSubmission } from '@/store'
 import { MEMBERS } from '@/collective/data'
-import { Directory } from '@/collective/Directory'
-import { Network } from '@/collective/Network'
+import { DirectoryHub } from '@/collective/DirectoryHub'
 import type { NavItem } from '@/App'
 import { CouncilAskData } from '@/council/AskData'
 import { CouncilTeam } from '@/council/Team'
@@ -21,7 +20,6 @@ type Nav = { id: CouncilPage; label: string; icon: typeof LayoutDashboard; acces
 const NAV: Nav[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard, access: 'included' },
   { id: 'directory', label: 'Directory', icon: Users, access: 'included' },
-  { id: 'network', label: 'Network', icon: NetworkIcon, access: 'included' },
   { id: 'team', label: 'Team', icon: UserPlus, access: 'included' },
   { id: 'privacy', label: 'Privacy', icon: Shield, access: 'included' },
   { id: 'events', label: 'Events', icon: CalendarDays, access: 'addon' },
@@ -59,11 +57,11 @@ export function Council({ page, setPage, exposeNav, onUnread }: { page: CouncilP
           <CouncilMark />
           <nav className="mt-5 flex flex-col pb-8">
             <p className="px-3 text-[10px] uppercase tracking-[0.14em] text-charcoal/45">Included with the partnership</p>
-            {NAV.filter((n) => n.access === 'included').map((n) => <CouncilNavItem key={n.id} item={n} active={page === n.id} badge={n.id === 'messages' ? unread : undefined} onClick={() => go(n.id)} />)}
+            {NAV.filter((n) => n.access === 'included').map((n) => <CouncilNavItem key={n.id} item={n} active={page === n.id || (n.id === 'directory' && page === 'network')} badge={n.id === 'messages' ? unread : undefined} onClick={() => go(n.id)} />)}
             <p className="mt-6 px-3 text-[10px] uppercase tracking-[0.14em] text-charcoal/45">Optional add-ons, paid by the Council</p>
-            {NAV.filter((n) => n.access === 'addon').map((n) => <CouncilNavItem key={n.id} item={n} active={page === n.id} badge={n.id === 'messages' ? unread : n.id === 'review' ? councilSubmissions.filter((s) => s.status === 'Pending').length : undefined} onClick={() => go(n.id)} />)}
+            {NAV.filter((n) => n.access === 'addon').map((n) => <CouncilNavItem key={n.id} item={n} active={page === n.id || (n.id === 'directory' && page === 'network')} badge={n.id === 'messages' ? unread : n.id === 'review' ? councilSubmissions.filter((s) => s.status === 'Pending').length : undefined} onClick={() => go(n.id)} />)}
             <p className="mt-6 px-3 text-[10px] uppercase tracking-[0.14em] text-charcoal/45">Available on request</p>
-            {NAV.filter((n) => n.access === 'request').map((n) => <CouncilNavItem key={n.id} item={n} active={page === n.id} onClick={() => go(n.id)} />)}
+            {NAV.filter((n) => n.access === 'request').map((n) => <CouncilNavItem key={n.id} item={n} active={page === n.id || (n.id === 'directory' && page === 'network')} onClick={() => go(n.id)} />)}
           </nav>
         </aside>
         <main className="min-w-0 flex-1 px-4 py-6 sm:px-10 sm:py-10 pb-16">
@@ -94,8 +92,8 @@ export function Council({ page, setPage, exposeNav, onUnread }: { page: CouncilP
             </div>
           )}
           {page === 'overview' && <CouncilOverview onGo={go} onPreset={applyDirectoryPreset} />}
-          {page === 'directory' && <Directory council />}
-          {page === 'network' && <Network mode="council" />}
+          {page === 'directory' && <DirectoryHub key="d" council />}
+          {page === 'network' && <DirectoryHub key="n" council initial="network" />}
           {page === 'team' && <CouncilTeam />}
           {page === 'events' && <CouncilEvents />}
           {page === 'messages' && <CouncilMessages viewerId={viewer.id} />}
