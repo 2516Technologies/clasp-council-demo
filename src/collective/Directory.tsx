@@ -221,6 +221,18 @@ export function Directory({ council = false }: { council?: boolean }) {
     const src = scope === 'all' ? MEMBERS : rows.map((r) => r.m)
     const data = src.map((m) => {
       const det = MEMBER_DETAILS[m.id]
+      const pub = {
+        Brand: m.brand,
+        Category: m.category,
+        City: m.city.split(',')[0],
+        State: det.state,
+        Website: `${brandSlug(m.brand)}.example`,
+        Instagram: det.instagram,
+        Founded: det.founded,
+        Tags: memberTagList(m).join(', '),
+        Description: m.line,
+      }
+      if (!council) return pub
       return {
         Brand: m.brand,
         Category: m.category,
@@ -239,7 +251,7 @@ export function Directory({ council = false }: { council?: boolean }) {
         Description: m.line,
       }
     })
-    const name = `accessories-council-members-${scope === 'all' ? 'all' : 'view'}`
+    const name = `${council ? 'accessories-council' : 'community-directory'}-members-${scope === 'all' ? 'all' : 'view'}`
     try {
       const ws = XLSX.utils.json_to_sheet(data)
       const wb = XLSX.utils.book_new()
@@ -282,15 +294,15 @@ export function Directory({ council = false }: { council?: boolean }) {
           <h1 className="font-serif text-3xl text-charcoal mt-1">Every maker in the community</h1>
           <p className="mt-1 text-sm text-charcoal/55">Small makers who share sourcing, shoots and sometimes customers</p>
         </div>
-        <div className="flex items-center gap-3 self-start">
-          {council && (
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 self-start">
+          {(
             <div className="relative" ref={dlRef}>
-              <div className="flex rounded-lg border border-softline bg-warmwhite p-1">
-                <button onClick={() => setEmailOpen(true)} className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-[11px] uppercase tracking-[0.14em] text-charcoal/70 hover:text-charcoal transition-colors focus-ring">
-                  <Mail size={12} strokeWidth={1.75} /> Email me this list
+              <div className="flex gap-1.5">
+                <button onClick={() => setEmailOpen(true)} className="inline-flex items-center gap-1.5 rounded-md border border-softline bg-warmwhite px-2.5 py-1.5 text-[10px] uppercase tracking-[0.12em] text-charcoal/70 hover:text-charcoal hover:border-charcoal/30 transition-colors focus-ring">
+                  <Mail size={11} strokeWidth={1.75} /> Email list
                 </button>
-                <button onClick={() => setDlOpen((o) => !o)} aria-expanded={dlOpen} className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-[11px] uppercase tracking-[0.14em] text-charcoal/70 hover:text-charcoal transition-colors focus-ring">
-                  <Download size={12} strokeWidth={1.75} /> Download to Excel
+                <button onClick={() => setDlOpen((o) => !o)} aria-expanded={dlOpen} className="inline-flex items-center gap-1.5 rounded-md border border-softline bg-warmwhite px-2.5 py-1.5 text-[10px] uppercase tracking-[0.12em] text-charcoal/70 hover:text-charcoal hover:border-charcoal/30 transition-colors focus-ring">
+                  <Download size={11} strokeWidth={1.75} /> Excel
                 </button>
               </div>
               {dlOpen && (
@@ -613,13 +625,13 @@ export function Directory({ council = false }: { council?: boolean }) {
 
       {connectFor && <ConnectModal member={connectFor} onClose={() => setConnectFor(null)} />}
       {contactFor && <ContactGate member={contactFor} onDone={() => setContactFor(null)} />}
-      {emailOpen && <EmailListModal count={rows.length} onClose={() => setEmailOpen(false)} onSent={(scope) => { setEmailOpen(false); setToast(scope === 'all' ? `List of all ${MEMBERS.length} members sent to karen@accessoriescouncil.org` : `List sent to karen@accessoriescouncil.org`) }} />}
+      {emailOpen && <EmailListModal council={council} count={rows.length} onClose={() => setEmailOpen(false)} onSent={(scope) => { setEmailOpen(false); { const to = council ? 'karen@accessoriescouncil.org' : 'wren@wrenandhollis.example'; setToast(scope === 'all' ? `List of all ${MEMBERS.length} members sent to ${to}` : `List sent to ${to}`) } }} />}
       {toast && <div className="fixed bottom-6 left-1/2 z-[70] -translate-x-1/2 rounded-full bg-charcoal px-5 py-2.5 text-sm text-warmwhite shadow-lg" role="status">{toast}</div>}
     </div>
   )
 }
 
-function EmailListModal({ count, onClose, onSent }: { count: number; onClose: () => void; onSent: (scope: 'view' | 'all') => void }) {
+function EmailListModal({ council, count, onClose, onSent }: { council: boolean; count: number; onClose: () => void; onSent: (scope: 'view' | 'all') => void }) {
   const [scope, setScope] = useState<'view' | 'all'>('view')
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4" role="dialog" aria-modal="true">
@@ -631,7 +643,7 @@ function EmailListModal({ count, onClose, onSent }: { count: number; onClose: ()
         <h2 className="font-serif text-2xl text-charcoal">Email me this list</h2>
         <p className="mt-2 text-sm text-charcoal/60">We will send a spreadsheet of the member list to your inbox.</p>
         <p className="mt-4 text-[11px] uppercase tracking-[0.14em] text-charcoal/50">Send to</p>
-        <input readOnly value="karen@accessoriescouncil.org" className="mt-1.5 w-full rounded-md border border-softline bg-oat/50 px-3 py-2.5 text-sm text-charcoal/70" />
+        <input readOnly value={council ? 'karen@accessoriescouncil.org' : 'wren@wrenandhollis.example'} className="mt-1.5 w-full rounded-md border border-softline bg-oat/50 px-3 py-2.5 text-sm text-charcoal/70" />
         <p className="mt-4 text-[11px] uppercase tracking-[0.14em] text-charcoal/50">Which members?</p>
         <div className="mt-1.5 space-y-1.5">
           <label className="flex items-center gap-2 text-sm text-charcoal/80">
