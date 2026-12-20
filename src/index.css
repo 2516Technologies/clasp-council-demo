@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  body {
+    @apply bg-warmwhite text-charcoal font-sans antialiased;
+    max-width: 100%;
+    overflow-x: hidden;
+    width: 100%;
+  }
+  #root {
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: clip;
+  }
+  ::selection {
+    @apply bg-clay/20;
+  }
+}
+
+/* --- Mobile hardening: no zoom-on-focus, readable type, safe areas --- */
+@media (max-width: 767px) {
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+}
+@media (max-width: 639px) {
+  .app-skin h1 { font-size: 28px; line-height: 1.15; }
+  .app-skin h2 { font-size: 18px; line-height: 1.2; }
+  .site-view h1 { font-size: 28px; line-height: 1.15; }
+  .site-view h2 { font-size: 20px; line-height: 1.2; }
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+body {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+/* Product grids: 2 cols on phones, 1 col under 360px */
+.grid-products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 359px) {
+  .grid-products {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@layer utilities {
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/60 focus-visible:ring-offset-2 focus-visible:ring-offset-warmwhite;
+  }
+}
+
+/* ============================================================
+   App skin — applies ONLY inside .app-skin (Dashboard + The
+   Collective). The website view keeps the original brand look.
+   ============================================================ */
+
+.app-skin {
+  background: #ffffff;
+  color: #111111;
+}
+
+/* --- Token remaps: existing class names keep working but resolve
+      to the new palette inside the app views only --- */
+.app-skin .bg-warmwhite { background-color: #ffffff; }
+.app-skin .bg-oat { background-color: #ffffff; }
+.app-skin .bg-charcoal { background-color: #111111; }
+.app-skin .bg-moss { background-color: #111111; }
+.app-skin .bg-clay { background-color: #B5654A; }
+
+.app-skin .text-charcoal { color: #111111; }
+.app-skin .text-warmwhite { color: #ffffff; }
+.app-skin .text-clay { color: #B5654A; }
+.app-skin .text-moss { color: #6B6B6B; }
+
+.app-skin .border-softline { border-color: #E8E8E8; }
+.app-skin .border-clay { border-color: #B5654A; }
+.app-skin .border-moss { border-color: #111111; }
+.app-skin .border-charcoal { border-color: #111111; }
+
+.app-skin [class*='bg-charcoal/'], .app-skin [class*='bg-clay/'], .app-skin [class*='bg-moss/'] { }
+.app-skin .bg-charcoal\/5, .app-skin .bg-charcoal\/10, .app-skin .bg-charcoal\/20 { background-color: #F5F5F5; }
+.app-skin .bg-moss\/10, .app-skin .bg-moss\/12, .app-skin .bg-moss\/20 { background-color: #F5F5F5; }
+.app-skin .bg-clay\/5, .app-skin .bg-clay\/10, .app-skin .bg-clay\/12, .app-skin .bg-clay\/20 { background-color: #FAF1ED; }
+.app-skin .bg-oat\/50, .app-skin .bg-oat\/60, .app-skin .bg-oat\/70, .app-skin .bg-oat\/80 { background-color: #F7F7F7; }
+
+/* --- Shape: square-ish corners everywhere, no shadows --- */
+.app-skin [class*='rounded-'] { border-radius: 2px; }
+.app-skin .rounded-full { border-radius: 9999px; } /* dots only */
+.app-skin button, .app-skin input, .app-skin select, .app-skin textarea { box-shadow: none; }
+.app-skin [class*='shadow'] { box-shadow: none; }
+
+/* --- Buttons --- */
+.app-skin button { transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
+.app-skin .bg-charcoal.text-warmwhite,
+.app-skin button[class*='bg-charcoal'] { border-radius: 2px; }
+.app-skin button[class*='bg-charcoal']:hover:not(:disabled) { background-color: #333333; }
+
+/* --- Inputs: black focus border, no glow --- */
+.app-skin input:focus, .app-skin select:focus, .app-skin textarea:focus { outline: none; border-color: #111111; box-shadow: none; }
+.app-skin .focus-ring:focus-visible { outline: 1px solid #111111; outline-offset: 1px; box-shadow: none; }
+
+/* --- Typography rhythm --- */
+.app-skin { font-size: 14px; line-height: 1.6; }
+
+/* --- Modals and drawers: white, hairline, light overlay --- */
+.app-skin .bg-charcoal\/30, .app-skin .bg-charcoal\/40 { background-color: rgba(17, 17, 17, 0.4); backdrop-filter: none; }
+
+/* --- Motion: fade only --- */
+.app-skin .animate-rise { animation: none; }
+.app-skin [style*='translateY'] { transform: none !important; transition: opacity 150ms ease !important; }
+
