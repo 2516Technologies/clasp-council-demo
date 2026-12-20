@@ -94,7 +94,7 @@ function Shell() {
                 Member Experience <ArrowRight size={12} />
               </button>
             ) : (
-              <button onClick={openCouncil} className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-warmwhite/40 px-3 py-1.5 text-[10px] uppercase tracking-[0.12em] text-warmwhite hover:bg-warmwhite hover:text-charcoal transition-colors focus-ring">
+              <button onClick={openCouncil} className="hidden sm:inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-warmwhite/40 px-3 py-1.5 text-[10px] uppercase tracking-[0.12em] text-warmwhite hover:bg-warmwhite hover:text-charcoal transition-colors focus-ring">
                 <ArrowLeft size={12} /> <span className="hidden sm:inline">Back to Accessories Council</span><span className="sm:hidden">Back</span>
               </button>
             )}

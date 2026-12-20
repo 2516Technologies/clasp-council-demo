@@ -71,7 +71,7 @@ export function Council({ page, setPage, exposeNav, onUnread }: { page: CouncilP
             <div className="flex items-center gap-3"><img src="./image.png" alt="Accessories Council" className="h-12 w-12 object-contain" /><div><p className="font-serif text-lg text-charcoal">Accessories Council</p><p className="text-[10px] uppercase tracking-[0.12em] text-charcoal/45">Powered by Clasp</p></div></div>
           </div>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <BackButton onClick={goBack} disabled={page === 'overview' && history.length === 0} />
+            <div className="hidden sm:block"><BackButton onClick={goBack} disabled={page === 'overview' && history.length === 0} /></div>
             <label className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-charcoal/55">
               View as
               <select value={viewer.id} onChange={(e) => setViewer(STAFF.find((s) => s.id === e.target.value) ?? STAFF[0])} className="rounded-md border border-softline bg-warmwhite px-2.5 py-2 text-[12px] normal-case tracking-normal text-charcoal focus-ring">
