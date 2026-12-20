@@ -68,7 +68,7 @@ export function Council({ page, setPage, exposeNav, onUnread }: { page: CouncilP
         </aside>
         <main className="min-w-0 flex-1 px-4 py-6 sm:px-10 sm:py-10 pb-16">
           <div className="mb-7 flex items-start justify-between gap-4 md:hidden">
-            <div className="flex items-center gap-3"><img src="/image.png" alt="Accessories Council" className="h-12 w-12 object-contain" /><div><p className="font-serif text-lg text-charcoal">Accessories Council</p><p className="text-[10px] uppercase tracking-[0.12em] text-charcoal/45">Powered by Clasp</p></div></div>
+            <div className="flex items-center gap-3"><img src="./image.png" alt="Accessories Council" className="h-12 w-12 object-contain" /><div><p className="font-serif text-lg text-charcoal">Accessories Council</p><p className="text-[10px] uppercase tracking-[0.12em] text-charcoal/45">Powered by Clasp</p></div></div>
           </div>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <BackButton onClick={goBack} disabled={page === 'overview' && history.length === 0} />
@@ -114,7 +114,7 @@ export function Council({ page, setPage, exposeNav, onUnread }: { page: CouncilP
 }
 
 function CouncilMark() {
-  return <div className="border-b border-softline pb-5"><img src="/image.png" alt="Accessories Council" className="h-24 w-24 object-contain" /><p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-charcoal/45">Powered by Clasp</p></div>
+  return <div className="border-b border-softline pb-5"><img src="./image.png" alt="Accessories Council" className="h-24 w-24 object-contain" /><p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-charcoal/45">Powered by Clasp</p></div>
 }
 
 function CouncilNavItem({ item, active, badge, onClick }: { item: Nav; active: boolean; badge?: number; onClick: () => void }) {

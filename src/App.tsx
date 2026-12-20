@@ -139,7 +139,7 @@ function Shell() {
 }
 
 function SignIn({ onContinue }: { onContinue: () => void }) {
-  return <div className="min-h-screen bg-oat/45 px-4 py-10 sm:py-20"><div className="mx-auto max-w-md"><section className="rounded-2xl border border-softline bg-warmwhite p-7 shadow-sm sm:p-9"><img src="/image.png" alt="Accessories Council" className="mx-auto h-28 w-28 object-contain" /><p className="mt-5 text-center text-[11px] uppercase tracking-[0.17em] text-clay">Demo login</p><h1 className="mt-2 text-center font-serif text-3xl text-charcoal">Member network and back office, powered by Clasp</h1><label className="mt-8 block"><span className="text-[11px] uppercase tracking-[0.14em] text-charcoal/50">Email</span><input value="karen@accessoriescouncil.org" readOnly className="mt-1.5 w-full rounded-md border border-softline bg-oat/40 px-3 py-2.5 text-sm text-charcoal/75" /></label><button onClick={onContinue} className="mt-5 w-full rounded-md bg-charcoal px-4 py-3 text-[11px] uppercase tracking-[0.14em] text-white hover:bg-clay transition-colors focus-ring">Continue as Karen Giberson, Council CEO</button></section></div></div>
+  return <div className="min-h-screen bg-oat/45 px-4 py-10 sm:py-20"><div className="mx-auto max-w-md"><section className="rounded-2xl border border-softline bg-warmwhite p-7 shadow-sm sm:p-9"><img src="./image.png" alt="Accessories Council" className="mx-auto h-28 w-28 object-contain" /><p className="mt-5 text-center text-[11px] uppercase tracking-[0.17em] text-clay">Demo login</p><h1 className="mt-2 text-center font-serif text-3xl text-charcoal">Member network and back office, powered by Clasp</h1><label className="mt-8 block"><span className="text-[11px] uppercase tracking-[0.14em] text-charcoal/50">Email</span><input value="karen@accessoriescouncil.org" readOnly className="mt-1.5 w-full rounded-md border border-softline bg-oat/40 px-3 py-2.5 text-sm text-charcoal/75" /></label><button onClick={onContinue} className="mt-5 w-full rounded-md bg-charcoal px-4 py-3 text-[11px] uppercase tracking-[0.14em] text-white hover:bg-clay transition-colors focus-ring">Continue as Karen Giberson, Council CEO</button></section></div></div>
 }
 
 function CommunityShell({ page, setPage, exposeNav }: { page: CommunityPage; setPage: (p: CommunityPage) => void; exposeNav?: (items: NavItem[]) => void }) {
@@ -158,7 +158,7 @@ function CommunityShell({ page, setPage, exposeNav }: { page: CommunityPage; set
           <CommunityGroup title="Community" note="Included for all members. Availability follows what the Accessories Council has turned on." items={COMMUNITY_NAV} active={page} onGo={setPage} />
           <div className="mt-8 border-t border-hairline px-4 pt-4">
             <p className="text-[10px] leading-relaxed text-charcoal/50">In partnership with the Accessories Council</p>
-            <img src="/image.png" alt="Accessories Council" className="mt-2 h-9 w-9 object-contain" />
+            <img src="./image.png" alt="Accessories Council" className="mt-2 h-9 w-9 object-contain" />
           </div>
         </aside>
         <main className="min-w-0 flex-1">
